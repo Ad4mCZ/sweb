@@ -30,6 +30,8 @@ jobs:
           echo "name=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
+        with:
+          ref: ${{steps.tag.outputs.name}}
       - name: Update spec version
         env:
           VER: ${{steps.tag.outputs.version}}
