@@ -107,7 +107,7 @@ jobs:
           merge-multiple: true
       - name: Get dependencies
         run: |
-          apt install curl jq
+          sudo apt install curl jq
       - name: Get index file
         uses: cdqag/action-download-repository-file@v1
         with:
