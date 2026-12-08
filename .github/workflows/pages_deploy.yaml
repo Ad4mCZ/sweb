@@ -54,6 +54,7 @@ jobs:
       with:
         file: packaging/index.html
         destination: release/index.html
+        github-token: ${{ secrets.GITHUB_TOKEN }}
     - uses: actions/upload-artifact@v4
       with:
         name: repository-arch
