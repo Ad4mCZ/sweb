@@ -49,13 +49,6 @@ jobs:
         done
         cd ../..
         gpg --armor --export "$GPG_KEY_ID" > release/sweb.asc
-    - name: Get index file
-      uses: cdqag/action-download-repository-file@v1
-      with:
-        file: packaging/index.html
-        destination: release/index.html
-        ref: refs/heads/main
-        github-token: ${{ secrets.GITHUB_TOKEN }}
     - uses: actions/upload-artifact@v4
       with:
         name: repository-arch
@@ -112,6 +105,16 @@ jobs:
           pattern: repository-*
           path: release
           merge-multiple: true
+      - name: Get dependencies
+        run: |
+          apt install curl jq
+      - name: Get index file
+        uses: cdqag/action-download-repository-file@v1
+        with:
+          file: packaging/index.html
+          destination: release/index.html
+          ref: refs/heads/main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
