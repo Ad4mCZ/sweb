@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Návod instalace balíčku sweb</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #111;
+            color: #eee;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 40px;
+        }
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+        header p {
+            color: #999;
+            font-size: 16px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+        .column {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 25px;
+        }
+        .column h2 {
+            font-size: 23px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+        .step {
+            margin-bottom: 25px;
+        }
+        .step-comment {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #252525;
+            padding: 10px 14px;
+            border: 1px solid #383838;
+            border-bottom: none;
+            font-size: 13px;
+            color: #aaa;
+        }
+        button {
+            background: #333;
+            color: #eee;
+            border: 1px solid #555;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        button:hover {
+            background: #444;
+        }
+        pre {
+            background: #0c0c0c;
+            border: 1px solid #383838;
+            padding: 18px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        code {
+            color: #8fca9b;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        @media (max-width: 800px) {
+            body {
+                padding: 15px;
+            }
+            .container {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Instalační návod sweb</h1>
+        <p>V následujících sekcích jsou popsány kroky nutné pro instalaci balíčku sweb</p>
+    </header>
+    <main class="container">
+        <section class="column">
+            <h2>Arch Linux</h2>
+
+            <div class="step">
+                <p class="step-comment">Nejprve stáhněte veřejný klíč</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>wget https://Ad4mCZ.github.io/sweb/sweb.asc</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Přidejte klíč do lokální databáze</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo pacman-key --add sweb.asc</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Vygenerujte vlastní klíč k podepsání pokud ještě nemáte</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo pacman-key --init</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Podepište veřejný klíč</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo pacman-key --lsign-key 9647B0617FEE5A3BE845A15580AD0441AA3055AF</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Přidejte repozitář do nastavení pacman</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo printf "[sweb]\nSigLevel = Required\nServer = https://Ad4mCZ.github.io/sweb/arch\n" >> /etc/pacman.conf</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Nainstalujte balíček</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo pacman -Syu sweb</code></pre>
+            </div>
+        </section>
+
+        <section class="column">
+            <h2>Fedora Linux</h2>
+
+            <div class="step">
+                <p class="step-comment">Přidání repozitáře</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo printf "[sweb]\nname=sweb\nbaseurl=https://Ad4mCZ.github.io/sweb/fedora/\$releasever\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=https://Ad4mCZ.github.io/sweb/sweb.asc\n" > /etc/yum.repos.d/sweb.repo</code></pre>
+            </div>
+
+            <div class="step">
+                <p class="step-comment">Instalace balíčku</p>
+                <div class="code-header">
+                    <span>sh</span>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+                <pre><code>sudo dnf install sweb</code></pre>
+            </div>
+        </section>
+    </main>
+    <script>
+        function copyCode(button) {
+            const code = button.closest(".step").querySelector("pre code").innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                button.innerText = "Copied!";
+                setTimeout(() => {
+                    button.innerText = "Copy";
+                }, 1500);
+            }).catch(() => {
+                button.innerText = "Failed";
+            });
+        }
+    </script>
+</body>
+</html>
