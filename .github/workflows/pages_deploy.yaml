@@ -25,7 +25,7 @@ jobs:
     steps:
     - name: Prepare system
       run: |
-        pacman -Syu --noconfirm github-cli gnupg
+        pacman -Syu --noconfirm github-cli gnupg curl jq
     - name: Import keys
       env:
         GPG_PRIVATE_KEY: ${{secrets.GPG_PRIVATE_KEY}}
